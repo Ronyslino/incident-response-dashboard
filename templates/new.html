@@ -1,0 +1,4 @@
+{% extends "base.html" %}{% block body %}<h1>New incident</h1><p class="sub">The playbook for the category is attached automatically.</p>
+<form method="post" class="card grid g2"><label>Title<input name="title" required></label><label>Owner<input name="owner"></label>
+<label>Category<select name="category">{% for c in cats %}<option>{{c}}</option>{% endfor %}</select></label><label>Severity<select name="severity"><option>critical</option><option selected>high</option><option>medium</option><option>low</option></select></label>
+<label style="grid-column:1/-1">Summary<textarea name="summary" rows="4"></textarea></label><div><button class="btn">Open incident</button></div></form>{% endblock %}

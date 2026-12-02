@@ -1,0 +1,27 @@
+ransomware:
+  - Isolate affected hosts from the network (keep them powered on)
+  - Disable compromised accounts and reset privileged credentials
+  - Identify patient zero and the encryption scope
+  - Preserve evidence (memory, disk images, logs)
+  - Verify backups are clean before restoring
+  - Restore from the last clean backup and monitor
+  - Notify the authority within 72h if personal data is affected (GDPR art. 33)
+phishing:
+  - Collect the message and its headers
+  - Block sender, domain and URLs on the mail gateway
+  - Search and purge the same message from all mailboxes
+  - Identify users who clicked or entered credentials
+  - Reset passwords and revoke sessions for those users
+  - Send a short awareness note to staff
+account-compromise:
+  - Revoke all sessions and tokens of the account
+  - Reset password and re-enrol MFA
+  - Review sign-in logs for location, device and time
+  - Check mailbox rules, forwarding and OAuth app consents
+  - Review actions performed by the account
+data-leak:
+  - Identify what data, how many records and whose data
+  - Stop the leak (revoke access, remove the public link)
+  - Assess risk to the people concerned
+  - Decide on notification to the authority and to data subjects
+  - Document the decision and the timeline

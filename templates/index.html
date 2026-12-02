@@ -1,0 +1,10 @@
+{% extends "base.html" %}{% block body %}<div class="banner">Sample incidents are created on first start (fictional). Delete <span class="mono">ir.db</span> to start empty.</div>
+<h1>Incidents</h1><p class="sub">Severity-based SLA: acknowledge and contain in time.</p>
+<div class="grid g4"><div class="card kpi"><small>Open incidents</small><b>{{ m.open }}</b><span>{{ m.critical_open }} critical</span></div>
+<div class="card kpi"><small>MTTA</small><b>{{ m.mtta }} min</b><span>mean time to acknowledge</span></div>
+<div class="card kpi"><small>MTTC</small><b>{{ m.mttc }} h</b><span>mean time to contain</span></div>
+<div class="card kpi"><small>SLA breaches</small><b class="{{ 'bad' if m.breaches else 'ok' }}">{{ m.breaches }}</b><span>of {{ m.total }} incidents</span></div></div>
+<div class="card" style="margin-top:14px"><table><tr><th>ID</th><th>Severity</th><th>Incident</th><th>Phase</th><th>Owner</th><th>Opened</th><th>SLA</th></tr>
+{% for r in rows %}{% set s=sla(r) %}<tr><td class="mono"><a href="/incident/{{r.id}}">IR-{{ '%04d'|format(r.id) }}</a></td><td><span class="tag sev-{{r.severity}}">{{ r.severity }}</span></td><td><a href="/incident/{{r.id}}">{{ r.title }}</a><br><span class="muted">{{ r.category }}</span></td>
+<td>{{ r.phase }}</td><td>{{ r.owner }}</td><td class="mono">{{ r.created|t }}</td>
+<td>{% if r.phase=='Closed' %}<span class="muted">closed</span>{% elif s.breached %}<span class="bad">● breached</span>{% elif s.ack_left is not none %}<span class="warn">ack in {{ s.ack_left|dur }}</span>{% elif s.contain_left is not none %}<span class="ok">contain in {{ s.contain_left|dur }}</span>{% else %}<span class="ok">● on track</span>{% endif %}</td></tr>{% endfor %}</table></div>{% endblock %}
